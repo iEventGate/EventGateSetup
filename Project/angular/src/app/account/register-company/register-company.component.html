@@ -1,0 +1,324 @@
+<div class="register-company-container">
+  <div class="register-card">
+    <!-- Header -->
+    <div class="register-header">
+      <h1>{{ '::CompanyRegistration' | abpLocalization }}</h1>
+      <p class="subtitle">Join EventGate platform to post events and tenders</p>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step" [class.active]="currentStep === 1" [class.completed]="currentStep > 1">
+        <div class="step-number">1</div>
+        <div class="step-label">{{ '::CompanyRegistration:BasicInformation' | abpLocalization }}</div>
+      </div>
+      <div class="step-line" [class.completed]="currentStep > 1"></div>
+      <div class="step" [class.active]="currentStep === 2" [class.completed]="currentStep > 2">
+        <div class="step-number">2</div>
+        <div class="step-label">{{ '::CompanyRegistration:CompanyDetails' | abpLocalization }}</div>
+      </div>
+      <div class="step-line" [class.completed]="currentStep > 2"></div>
+      <div class="step" [class.active]="currentStep === 3" [class.completed]="currentStep > 3">
+        <div class="step-number">3</div>
+        <div class="step-label">{{ '::CompanyRegistration:ContactInformation' | abpLocalization }}</div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="register-form">
+      
+      <!-- Step 1: Basic Information -->
+      <div class="form-section" *ngIf="currentStep === 1">
+        <h2>{{ '::CompanyRegistration:BasicInformation' | abpLocalization }}</h2>
+
+        <div class="form-field">
+          <label for="email">{{ '::Field:Email' | abpLocalization }} <span class="required">*</span></label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            class="form-control"
+            [class.is-invalid]="form.get('email').invalid && form.get('email').touched"
+            placeholder="company@example.com">
+          <div class="invalid-feedback" *ngIf="form.get('email').invalid && form.get('email').touched">
+            <span *ngIf="form.get('email').errors?.['required']">{{ '::Validation:EmailRequired' | abpLocalization }}</span>
+            <span *ngIf="form.get('email').errors?.['email']">{{ '::Validation:EmailInvalid' | abpLocalization }}</span>
+          </div>
+          <div class="form-hint" *ngIf="isGovernmentType">
+            Government entities must use a government email domain (&#64;gov.sa)
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="password">{{ '::Field:Password' | abpLocalization }} <span class="required">*</span></label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            class="form-control"
+            [class.is-invalid]="form.get('password').invalid && form.get('password').touched"
+            placeholder="Min 8 characters">
+          <div class="password-strength" *ngIf="form.get('password').value">
+            <div class="strength-bar" [class]="passwordStrengthClass"></div>
+            <span class="strength-text">{{ passwordStrengthClass | titlecase }}</span>
+          </div>
+          <div class="invalid-feedback" *ngIf="form.get('password').invalid && form.get('password').touched">
+            <span *ngIf="form.get('password').errors?.['required']">{{ '::Validation:PasswordRequired' | abpLocalization }}</span>
+            <span *ngIf="form.get('password').errors?.['passwordStrength']">{{ '::Validation:PasswordFormat' | abpLocalization }}</span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="confirmPassword">{{ '::Field:ConfirmPassword' | abpLocalization }} <span class="required">*</span></label>
+          <input
+            id="confirmPassword"
+            type="password"
+            formControlName="confirmPassword"
+            class="form-control"
+            [class.is-invalid]="form.errors?.['passwordMismatch'] && form.get('confirmPassword').touched">
+          <div class="invalid-feedback" *ngIf="form.errors?.['passwordMismatch'] && form.get('confirmPassword').touched">
+            Passwords do not match
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="phone">{{ '::Field:Phone' | abpLocalization }} <span class="required">*</span></label>
+          <input
+            id="phone"
+            type="tel"
+            formControlName="phone"
+            (blur)="normalizePhone('phone')"
+            class="form-control"
+            [class.is-invalid]="form.get('phone').invalid && form.get('phone').touched"
+            placeholder="+966XXXXXXXXX">
+          <div class="invalid-feedback" *ngIf="form.get('phone').invalid && form.get('phone').touched">
+            <span *ngIf="form.get('phone').errors?.['required']">{{ '::Validation:PhoneRequired' | abpLocalization }}</span>
+            <span *ngIf="form.get('phone').errors?.['invalidPhone']">{{ '::Validation:PhoneFormat' | abpLocalization }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Company Details -->
+      <div class="form-section" *ngIf="currentStep === 2">
+        <h2>{{ '::CompanyRegistration:CompanyDetails' | abpLocalization }}</h2>
+
+        <div class="form-field">
+          <label for="companyName">{{ '::Field:CompanyName' | abpLocalization }} <span class="required">*</span></label>
+          <input
+            id="companyName"
+            type="text"
+            formControlName="companyName"
+            class="form-control"
+            [class.is-invalid]="form.get('companyName').invalid && form.get('companyName').touched"
+            placeholder="Enter legal company name">
+          <div class="invalid-feedback" *ngIf="form.get('companyName').invalid && form.get('companyName').touched">
+            <span *ngIf="form.get('companyName').errors?.['required']">{{ '::Validation:CompanyNameRequired' | abpLocalization }}</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="crNumber">{{ '::Field:CommercialRegistration' | abpLocalization }} <span class="required">*</span></label>
+            <input
+              id="crNumber"
+              type="text"
+              formControlName="commercialRegistrationNumber"
+              class="form-control"
+              [class.is-invalid]="form.get('commercialRegistrationNumber').invalid && form.get('commercialRegistrationNumber').touched"
+              placeholder="10 digits"
+              maxlength="10">
+            <div class="invalid-feedback" *ngIf="form.get('commercialRegistrationNumber').invalid && form.get('commercialRegistrationNumber').touched">
+              <span *ngIf="form.get('commercialRegistrationNumber').errors?.['required']">{{ '::Validation:CrRequired' | abpLocalization }}</span>
+              <span *ngIf="form.get('commercialRegistrationNumber').errors?.['pattern']">{{ '::Validation:CrFormat' | abpLocalization }}</span>
+              <span *ngIf="form.get('commercialRegistrationNumber').errors?.['invalidCr']">{{ form.get('commercialRegistrationNumber').errors?.['invalidCr'] }}</span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="vatNumber">{{ '::Field:VatNumber' | abpLocalization }} <span class="required">*</span></label>
+            <input
+              id="vatNumber"
+              type="text"
+              formControlName="vatNumber"
+              class="form-control"
+              [class.is-invalid]="form.get('vatNumber').invalid && form.get('vatNumber').touched"
+              placeholder="15 digits"
+              maxlength="15">
+            <div class="invalid-feedback" *ngIf="form.get('vatNumber').invalid && form.get('vatNumber').touched">
+              <span *ngIf="form.get('vatNumber').errors?.['required']">{{ '::Validation:VatRequired' | abpLocalization }}</span>
+              <span *ngIf="form.get('vatNumber').errors?.['pattern']">{{ '::Validation:VatFormat' | abpLocalization }}</span>
+              <span *ngIf="form.get('vatNumber').errors?.['invalidVat']">{{ form.get('vatNumber').errors?.['invalidVat'] }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="companyType">{{ '::Field:CompanyType' | abpLocalization }} <span class="required">*</span></label>
+            <select
+              id="companyType"
+              formControlName="companyType"
+              class="form-control">
+              <option *ngFor="let type of companyTypes" [value]="type.value">
+                {{ '::CompanyType:' + type.label | abpLocalization }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="industry">{{ '::Field:Industry' | abpLocalization }} <span class="required">*</span></label>
+            <select
+              id="industry"
+              formControlName="industry"
+              class="form-control">
+              <option value="">Select industry</option>
+              <option *ngFor="let industry of industries" [value]="industry">{{ industry }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="address">{{ '::Field:Address' | abpLocalization }} <span class="required">*</span></label>
+          <textarea
+            id="address"
+            formControlName="address"
+            class="form-control"
+            [class.is-invalid]="form.get('address').invalid && form.get('address').touched"
+            rows="3"
+            maxlength="500"
+            placeholder="Full physical address"></textarea>
+          <div class="char-count">{{ form.get('address').value?.length || 0 }}/500</div>
+          <div class="invalid-feedback" *ngIf="form.get('address').invalid && form.get('address').touched">
+            <span *ngIf="form.get('address').errors?.['required']">{{ '::Validation:AddressRequired' | abpLocalization }}</span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="city">{{ '::Field:City' | abpLocalization }} <span class="required">*</span></label>
+          <select
+            id="city"
+            formControlName="city"
+            class="form-control">
+            <option value="">Select city</option>
+            <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Step 3: Contact & Legal -->
+      <div class="form-section" *ngIf="currentStep === 3">
+        <h2>{{ '::CompanyRegistration:ContactInformation' | abpLocalization }}</h2>
+
+        <div class="form-field">
+          <label for="contactName">{{ '::Field:ContactPersonName' | abpLocalization }} <span class="required">*</span></label>
+          <input
+            id="contactName"
+            type="text"
+            formControlName="contactPersonName"
+            class="form-control"
+            [class.is-invalid]="form.get('contactPersonName').invalid && form.get('contactPersonName').touched"
+            placeholder="Full name">
+          <div class="invalid-feedback" *ngIf="form.get('contactPersonName').invalid && form.get('contactPersonName').touched">
+            This field is required
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="contactTitle">{{ '::Field:ContactPersonTitle' | abpLocalization }} <span class="required">*</span></label>
+          <input
+            id="contactTitle"
+            type="text"
+            formControlName="contactPersonTitle"
+            class="form-control"
+            [class.is-invalid]="form.get('contactPersonTitle').invalid && form.get('contactPersonTitle').touched"
+            placeholder="e.g., CEO, Procurement Manager">
+          <div class="invalid-feedback" *ngIf="form.get('contactPersonTitle').invalid && form.get('contactPersonTitle').touched">
+            This field is required
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="contactPhone">{{ '::Field:ContactPersonPhone' | abpLocalization }} <span class="required">*</span></label>
+          <input
+            id="contactPhone"
+            type="tel"
+            formControlName="contactPersonPhone"
+            (blur)="normalizePhone('contactPersonPhone')"
+            class="form-control"
+            [class.is-invalid]="form.get('contactPersonPhone').invalid && form.get('contactPersonPhone').touched"
+            placeholder="+966XXXXXXXXX">
+          <div class="invalid-feedback" *ngIf="form.get('contactPersonPhone').invalid && form.get('contactPersonPhone').touched">
+            <span *ngIf="form.get('contactPersonPhone').errors?.['invalidPhone']">{{ '::Validation:PhoneFormat' | abpLocalization }}</span>
+          </div>
+        </div>
+
+        <div class="legal-section">
+          <div class="form-checkbox">
+            <input
+              id="acceptTerms"
+              type="checkbox"
+              formControlName="acceptedTerms"
+              class="form-check-input">
+            <label for="acceptTerms" class="form-check-label">
+              {{ '::Field:AcceptTerms' | abpLocalization }} <span class="required">*</span>
+              <a href="/terms" target="_blank">View Terms</a>
+            </label>
+            <div class="invalid-feedback" *ngIf="form.get('acceptedTerms').invalid && form.get('acceptedTerms').touched">
+              {{ '::Validation:MustAcceptTerms' | abpLocalization }}
+            </div>
+          </div>
+
+          <div class="form-checkbox">
+            <input
+              id="acceptPrivacy"
+              type="checkbox"
+              formControlName="acceptedPrivacy"
+              class="form-check-input">
+            <label for="acceptPrivacy" class="form-check-label">
+              {{ '::Field:AcceptPrivacy' | abpLocalization }} <span class="required">*</span>
+              <a href="/privacy" target="_blank">View Privacy Policy</a>
+            </label>
+            <div class="invalid-feedback" *ngIf="form.get('acceptedPrivacy').invalid && form.get('acceptedPrivacy').touched">
+              {{ '::Validation:MustAcceptPrivacy' | abpLocalization }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          *ngIf="currentStep > 1"
+          (click)="previousStep()"
+          [disabled]="isSubmitting">
+          {{ '::Button:Back' | abpLocalization }}
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          *ngIf="currentStep < 3"
+          (click)="nextStep()">
+          {{ '::Button:Next' | abpLocalization }}
+        </button>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          *ngIf="currentStep === 3"
+          [disabled]="form.invalid || isSubmitting">
+          <span *ngIf="!isSubmitting">{{ '::Button:Register' | abpLocalization }}</span>
+          <span *ngIf="isSubmitting">
+            <i class="fas fa-spinner fa-spin"></i> Processing...
+          </span>
+        </button>
+      </div>
+
+      <div class="login-link">
+        Already have an account? <a routerLink="/account/login">Login here</a>
+      </div>
+    </form>
+  </div>
+</div>

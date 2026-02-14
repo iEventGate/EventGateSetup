@@ -1,0 +1,198 @@
+<div class="dashboard-container">
+  <!-- Welcome Header -->
+  <div class="welcome-header">
+    <div class="welcome-content">
+      <div class="welcome-text">
+        <h1 class="welcome-title">{{ welcomeMessage }}</h1>
+        <p class="welcome-subtitle">{{ roleDisplayName }} Dashboard</p>
+      </div>
+      <div class="user-badge">
+        <div class="user-avatar">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        <div class="user-info">
+          <span class="user-name">{{ userName }}</span>
+          <span class="user-role-badge">{{ userRole }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card stat-total">
+        <div class="stat-icon">
+          <i class="fas fa-chart-pie"></i>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-value">{{ stats.total }}</h3>
+          <p class="stat-label">Total Items</p>
+        </div>
+      </div>
+
+      <div class="stat-card stat-active">
+        <div class="stat-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-value">{{ stats.active }}</h3>
+          <p class="stat-label">Active</p>
+        </div>
+      </div>
+
+      <div class="stat-card stat-pending">
+        <div class="stat-icon">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-value">{{ stats.pending }}</h3>
+          <p class="stat-label">Pending</p>
+        </div>
+      </div>
+
+      <div class="stat-card stat-completed">
+        <div class="stat-icon">
+          <i class="fas fa-flag-checkered"></i>
+        </div>
+        <div class="stat-content">
+          <h3 class="stat-value">{{ stats.completed }}</h3>
+          <p class="stat-label">Completed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions / Dashboard Cards -->
+  <div class="quick-actions-section">
+    <h2 class="section-title">
+      <i class="fas fa-bolt"></i>
+      Quick Actions
+    </h2>
+    <div class="actions-grid">
+      <div class="action-card" *ngFor="let card of dashboardCards">
+        <div class="action-icon" [class]="'icon-' + card.color">
+          <i [class]="card.icon"></i>
+        </div>
+        <div class="action-content">
+          <h3 class="action-title">{{ card.title }}</h3>
+          <p class="action-description">{{ card.description }}</p>
+        </div>
+        <div class="action-footer">
+          <a [routerLink]="card.route" class="action-button">
+            {{ card.action }}
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Getting Started Tutorial -->
+  <div class="tutorial-section" *ngIf="tutorialSteps.length > 0">
+    <div class="tutorial-header">
+      <div class="tutorial-title-group">
+        <h2 class="section-title">
+          <i class="fas fa-graduation-cap"></i>
+          Getting Started Guide
+        </h2>
+        <p class="tutorial-subtitle">
+          Complete these steps to get the most out of EventGate
+        </p>
+      </div>
+      <div class="progress-circle">
+        <svg class="progress-ring" width="80" height="80">
+          <circle
+            class="progress-ring-circle-bg"
+            stroke="#E0E0E0"
+            stroke-width="6"
+            fill="transparent"
+            r="34"
+            cx="40"
+            cy="40"
+          />
+          <circle
+            class="progress-ring-circle"
+            stroke="#1B5E20"
+            stroke-width="6"
+            fill="transparent"
+            r="34"
+            cx="40"
+            cy="40"
+            [style.strokeDasharray]="213.6"
+            [style.strokeDashoffset]="213.6 - (213.6 * getProgressPercentage()) / 100"
+          />
+        </svg>
+        <div class="progress-text">{{ getProgressPercentage() }}%</div>
+      </div>
+    </div>
+
+    <div class="tutorial-steps">
+      <div 
+        class="tutorial-step" 
+        *ngFor="let step of tutorialSteps"
+        [class.completed]="step.completed"
+      >
+        <div class="step-number">
+          <span *ngIf="!step.completed">{{ step.step }}</span>
+          <i *ngIf="step.completed" class="fas fa-check"></i>
+        </div>
+        
+        <div class="step-icon">
+          <i [class]="step.icon"></i>
+        </div>
+
+        <div class="step-content">
+          <h3 class="step-title">{{ step.title }}</h3>
+          <p class="step-description">{{ step.description }}</p>
+        </div>
+
+        <div class="step-action">
+          <button 
+            *ngIf="!step.completed"
+            class="step-button"
+            (click)="markStepComplete(step)"
+          >
+            <i class="fas fa-check"></i>
+            Mark Complete
+          </button>
+          <a 
+            *ngIf="step.actionRoute" 
+            [routerLink]="step.actionRoute" 
+            class="step-button step-button-primary"
+          >
+            {{ step.actionText }}
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="step-connector" *ngIf="step.step < tutorialSteps.length"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help & Support Section -->
+  <div class="help-section">
+    <div class="help-card">
+      <div class="help-icon">
+        <i class="fas fa-question-circle"></i>
+      </div>
+      <div class="help-content">
+        <h3 class="help-title">Need Help?</h3>
+        <p class="help-description">
+          Visit our support center or contact our team for assistance.
+        </p>
+        <div class="help-buttons">
+          <a href="#" class="help-button">
+            <i class="fas fa-book"></i>
+            Documentation
+          </a>
+          <a href="#" class="help-button">
+            <i class="fas fa-headset"></i>
+            Contact Support
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

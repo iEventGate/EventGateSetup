@@ -1,0 +1,171 @@
+<header class="app-header">
+  <div class="header-container">
+    <!-- Logo -->
+    <div class="header-logo">
+      <a routerLink="/" class="logo-link">
+        <i class="fas fa-crown"></i>
+        <span class="logo-text">EventGate</span>
+        <span class="logo-text-arabic">بوابة الفعاليات</span>
+      </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="header-nav" [class.mobile-menu-open]="mobileMenuOpen">
+      @if (isAuthenticated$ | async) {
+        <ul class="nav-list">
+          @if (hasRole('Company')) {
+            <li class="nav-item">
+              <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/events" routerLinkActive="active" class="nav-link">
+                <i class="fas fa-calendar-alt"></i>
+                <span>My Events</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/vendors" routerLinkActive="active" class="nav-link">
+                <i class="fas fa-store"></i>
+                <span>Find Vendors</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/applications" routerLinkActive="active" class="nav-link">
+                <i class="fas fa-file-alt"></i>
+                <span>Applications</span>
+              </a>
+            </li>
+          }
+
+          @if (hasRole('Vendor')) {
+            <li class="nav-item">
+              <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/opportunities" routerLinkActive="active" class="nav-link">
+                <i class="fas fa-search"></i>
+                <span>Opportunities</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/my-applications" routerLinkActive="active" class="nav-link">
+                <i class="fas fa-briefcase"></i>
+                <span>My Applications</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/portfolio" routerLinkActive="active" class="nav-link">
+                <i class="fas fa-images"></i>
+                <span>Portfolio</span>
+              </a>
+            </li>
+          }
+
+          @if (hasRole('Admin')) {
+            <li class="nav-item">
+              <a routerLink="/admin" routerLinkActive="active" class="nav-link">
+                <i class="fas fa-shield-alt"></i>
+                <span>Admin Panel</span>
+              </a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">
+              <i class="fas fa-home"></i>
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/about" routerLinkActive="active" class="nav-link">
+              <i class="fas fa-info-circle"></i>
+              <span>About</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/services" routerLinkActive="active" class="nav-link">
+              <i class="fas fa-concierge-bell"></i>
+              <span>Services</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/contact" routerLinkActive="active" class="nav-link">
+              <i class="fas fa-envelope"></i>
+              <span>Contact</span>
+            </a>
+          </li>
+        </ul>
+      }
+    </nav>
+
+    <!-- Actions -->
+    <div class="header-actions">
+      @if (isAuthenticated$ | async) {
+        <!-- Notifications -->
+        <button class="icon-btn" aria-label="Notifications">
+          <i class="fas fa-bell"></i>
+          <span class="badge">3</span>
+        </button>
+
+        <!-- Messages -->
+        <button class="icon-btn" aria-label="Messages">
+          <i class="fas fa-envelope"></i>
+          <span class="badge">5</span>
+        </button>
+
+        <!-- User Menu -->
+        <div class="user-menu" (click)="toggleUserMenu()">
+          <div class="user-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <span class="user-name">{{ (currentUser$ | async)?.name || 'User' }}</span>
+          <i class="fas fa-chevron-down"></i>
+
+          @if (userMenuOpen) {
+            <div class="user-dropdown">
+              <a routerLink="/profile" class="dropdown-item">
+                <i class="fas fa-user-circle"></i>
+                <span>My Profile</span>
+              </a>
+              <a routerLink="/wallet" class="dropdown-item">
+                <i class="fas fa-wallet"></i>
+                <span>Wallet</span>
+              </a>
+              <a routerLink="/settings" class="dropdown-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+              </a>
+              <div class="dropdown-divider"></div>
+              <button (click)="logout()" class="dropdown-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <a routerLink="/auth/login" class="btn btn-outline">
+          <i class="fas fa-sign-in-alt"></i>
+          <span>Login</span>
+        </a>
+        <a routerLink="/auth/register" class="btn btn-primary">
+          <i class="fas fa-user-plus"></i>
+          <span>Register</span>
+        </a>
+      }
+
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-menu-btn" (click)="toggleMobileMenu()" aria-label="Toggle menu">
+        <i class="fas" [class.fa-bars]="!mobileMenuOpen" [class.fa-times]="mobileMenuOpen"></i>
+      </button>
+    </div>
+  </div>
+</header>

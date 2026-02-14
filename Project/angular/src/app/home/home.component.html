@@ -1,0 +1,297 @@
+<!-- Government Header -->
+<header class="gov-header">
+  <div class="container">
+    <div class="branding">
+      <img src="assets/images/ksa-emblem.svg" alt="KSA Emblem" class="emblem" />
+      <div class="platform-names">
+        <span class="platform-ar">منصة المناقصات الحكومية</span>
+        <span class="platform-en">Government Tender Platform</span>
+      </div>
+    </div>
+    <nav class="nav-menu">
+      <a href="#about">عن المنصة</a>
+      <a href="#how">كيف تعمل</a>
+      <a href="#support">الدعم</a>
+      <a href="#contact">اتصل بنا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-toggle" (click)="toggleLang()">{{ lang === 'ar' ? 'EN' : 'AR' }}</button>
+      <button class="login-btn">تسجيل الدخول</button>
+      <button class="register-btn">التسجيل</button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>منصة المناقصات الحكومية الموحدة</h1>
+      <h2>Unified Government Tender Management Platform</h2>
+      <p>ربط الشركات المعتمدة بالموردين المؤهلين لتحقيق مشتريات شفافة وفعالة بما يتماشى مع رؤية السعودية 2030</p>
+      <div class="cta-buttons">
+        <button class="company-btn">التسجيل كـ شركة</button>
+        <button class="vendor-btn">التسجيل كـ مورد</button>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <img src="assets/images/gov-building.svg" alt="Government Building" />
+    </div>
+    <div class="trust-bar">
+      <div class="trust-item"><span class="icon">🏢</span> 500+ شركات نشطة</div>
+      <div class="trust-item"><span class="icon">🤝</span> 2,000+ مورد معتمد</div>
+      <div class="trust-item"><span class="icon">📄</span> 10,000+ مناقصة ناجحة</div>
+      <div class="trust-item"><span class="icon">💰</span> 5B+ ريال سعودي</div>
+    </div>
+  </div>
+</section>
+
+<!-- Platform Overview Section -->
+<section class="overview">
+  <div class="container">
+    <h3>لماذا تختار منصتنا؟</h3>
+    <h4>Why Choose Our Platform</h4>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <span class="icon">🛡️</span>
+        <h5>منصة معتمدة حكومياً</h5>
+        <h6>Government-Verified Platform</h6>
+        <p>امتثال كامل مع SDAIA، وزارة التجارة، وهيئة الزكاة والدخل مع التحقق الآلي</p>
+      </div>
+      <div class="benefit-card">
+        <span class="icon">🔍</span>
+        <h5>عملية شفافة وعادلة</h5>
+        <h6>Transparent & Fair Process</h6>
+        <p>سجلات تدقيق كاملة، منافسة مفتوحة، ومعايير تقييم واضحة</p>
+      </div>
+      <div class="benefit-card">
+        <span class="icon">⚡</span>
+        <h5>عمليات فعالة</h5>
+        <h6>Streamlined Operations</h6>
+        <p>إشعارات تلقائية، إدارة مستندات رقمية، ونظام دفع متكامل</p>
+      </div>
+      <div class="benefit-card">
+        <span class="icon">🔒</span>
+        <h5>أمان على مستوى المؤسسات</h5>
+        <h6>Enterprise Security</h6>
+        <p>مصادقة نفاذ، بيانات مشفرة، ومعاملات مالية آمنة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- User Type Guide Section -->
+<section class="user-guide">
+  <div class="container">
+    <h3>من يجب أن يسجل؟</h3>
+    <h4>Who Should Register?</h4>
+    <div class="user-types">
+      <div class="user-type company">
+        <span class="icon">🏢</span>
+        <h5>للشركات والجهات الحكومية</h5>
+        <h6>For Companies & Government Entities</h6>
+        <ul>
+          <li>شركات التصنيع</li>
+          <li>جهات حكومية</li>
+          <li>شركات الإنشاءات</li>
+          <li>منظمات الخدمات</li>
+        </ul>
+        <ul class="capabilities">
+          <li>إنشاء ونشر المناقصات</li>
+          <li>الوصول لقاعدة الموردين</li>
+          <li>مراجعة الطلبات</li>
+          <li>منح العقود وتتبع الأداء</li>
+          <li>تقارير مالية وتدقيق</li>
+        </ul>
+        <span class="badge">يتطلب تسجيل وزارة التجارة</span>
+        <button class="company-register-btn">ابدأ تسجيل الشركة</button>
+      </div>
+      <div class="user-type vendor">
+        <span class="icon">🤝</span>
+        <h5>للموردين ومقدمي الخدمات</h5>
+        <h6>For Vendors & Service Providers</h6>
+        <ul>
+          <li>مقدمو الخدمات</li>
+          <li>الموردون والمصنعون</li>
+          <li>مقاولو الإنشاءات</li>
+          <li>شركات الخدمات المهنية</li>
+        </ul>
+        <ul class="capabilities">
+          <li>اكتشاف المناقصات المناسبة</li>
+          <li>تقديم عروض تنافسية</li>
+          <li>بناء ملف تعريف معتمد</li>
+          <li>متابعة حالة الطلبات</li>
+          <li>إدارة الرصيد وخطط الاشتراك</li>
+        </ul>
+        <span class="badge">يتطلب تسجيل تجاري</span>
+        <button class="vendor-register-btn">ابدأ تسجيل المورد</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works">
+  <div class="container">
+    <h3>عملية التسجيل البسيطة</h3>
+    <h4>Simple Registration Process</h4>
+    <div class="process-timeline">
+      <div class="company-process">
+        <h5>للشركات</h5>
+        <ol>
+          <li><span class="icon">➕</span> إنشاء حساب</li>
+          <li><span class="icon">📄</span> التحقق من المستندات</li>
+          <li><span class="icon">✅</span> تفعيل الحساب</li>
+          <li><span class="icon">🚀</span> بدء المناقصات</li>
+        </ol>
+      </div>
+      <div class="vendor-process">
+        <h5>للموردين</h5>
+        <ol>
+          <li><span class="icon">➕</span> إنشاء الملف الشخصي</li>
+          <li><span class="icon">📄</span> عملية التحقق</li>
+          <li><span class="icon">✅</span> اعتماد الملف</li>
+          <li><span class="icon">🔎</span> اكتشف الفرص</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust & Compliance Section -->
+<section class="trust-compliance">
+  <div class="container">
+    <h3>موثوق من القطاع الحكومي والخاص السعودي</h3>
+    <h4>Trusted by Saudi Government & Private Sector</h4>
+    <div class="badges-grid">
+      <div class="badge-item">SDAIA Compliant</div>
+      <div class="badge-item">MOC Verified</div>
+      <div class="badge-item">ZATCA Integrated</div>
+      <div class="badge-item">Nafath Authentication</div>
+      <div class="badge-item">PDPL Compliant</div>
+      <div class="badge-item">ISO 27001 Security</div>
+    </div>
+    <ul class="security-features">
+      <li>تشفير كامل للمستندات الحساسة</li>
+      <li>مصادقة نفاذ متعددة العوامل</li>
+      <li>تدقيقات أمنية منتظمة</li>
+      <li>توطين البيانات داخل المملكة</li>
+      <li>سجلات تدقيق كاملة</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Terms & Conditions Section -->
+<section class="terms">
+  <div class="container">
+    <h3>سياسات وإرشادات المنصة</h3>
+    <h4>Platform Policies & Guidelines</h4>
+    <div class="accordion">
+      <div class="accordion-item">
+        <h5>شروط الخدمة</h5>
+        <p>قواعد استخدام المنصة، التزامات المستخدم، وحدود الخدمة</p>
+        <a href="#">قراءة الشروط كاملة</a>
+      </div>
+      <div class="accordion-item">
+        <h5>سياسة الخصوصية</h5>
+        <p>جمع البيانات، الاستخدام، التخزين، وحقوق المستخدم</p>
+        <a href="#">قراءة سياسة الخصوصية</a>
+      </div>
+      <div class="accordion-item">
+        <h5>مدونة قواعد الموردين</h5>
+        <p>المعايير المهنية، المتطلبات الأخلاقية، والممارسات المحظورة</p>
+        <a href="#">قراءة مدونة الموردين</a>
+      </div>
+      <div class="accordion-item">
+        <h5>إرشادات الشركات</h5>
+        <p>أفضل ممارسات الشراء، معايير التقييم العادل، ومتطلبات الامتثال</p>
+        <a href="#">قراءة الإرشادات</a>
+      </div>
+      <div class="accordion-item">
+        <h5>هيكل الرسوم</h5>
+        <p>خطط الاشتراك، نسب العمولة، وشروط الدفع</p>
+        <a href="#">عرض تفاصيل الأسعار</a>
+      </div>
+    </div>
+    <div class="notice">
+      <span class="icon">ℹ️</span>
+      <p>بالتسجيل، توافق على الامتثال لجميع شروط المنصة، الأنظمة الحكومية السعودية، وقوانين حماية البيانات. جميع الحسابات تخضع للتحقق قبل التفعيل.</p>
+    </div>
+    <div class="checkbox">
+      <input type="checkbox" id="agree" />
+      <label for="agree">قرأت وأوافق على الشروط وسياسة الخصوصية والإرشادات</label>
+    </div>
+  </div>
+</section>
+
+<!-- Call-to-Action Banner -->
+<section class="cta-banner">
+  <div class="container">
+    <h3>هل أنت مستعد لتحويل عملية المشتريات الخاصة بك؟</h3>
+    <h4>Ready to Transform Your Procurement?</h4>
+    <p>انضم إلى آلاف الشركات والموردين الذين يستخدمون المنصة بالفعل</p>
+    <div class="cta-buttons">
+      <button class="company-btn">التسجيل كـ شركة</button>
+      <button class="vendor-btn">التسجيل كـ مورد</button>
+      <a href="#" class="login-link">مسجل بالفعل؟ تسجيل الدخول هنا</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col platform-info">
+        <img src="assets/images/ksa-emblem.svg" alt="KSA Emblem" class="emblem" />
+        <span class="platform-ar">منصة المناقصات الحكومية</span>
+        <span class="platform-en">Government Tender Platform</span>
+        <p>المنصة الرسمية لإدارة المناقصات الحكومية</p>
+        <div class="social-icons">
+          <a href="#"><img src="assets/images/twitter.svg" alt="Twitter" /></a>
+          <a href="#"><img src="assets/images/linkedin.svg" alt="LinkedIn" /></a>
+        </div>
+      </div>
+      <div class="footer-col quick-links">
+        <h5>روابط سريعة</h5>
+        <ul>
+          <li><a href="#">عن المنصة</a></li>
+          <li><a href="#">كيف تعمل</a></li>
+          <li><a href="#">الأسعار والرسوم</a></li>
+          <li><a href="#">قصص النجاح</a></li>
+          <li><a href="#">الأسئلة الشائعة</a></li>
+          <li><a href="#">مركز الدعم</a></li>
+        </ul>
+      </div>
+      <div class="footer-col legal">
+        <h5>القانون والسياسات</h5>
+        <ul>
+          <li><a href="#">شروط الخدمة</a></li>
+          <li><a href="#">سياسة الخصوصية</a></li>
+          <li><a href="#">مدونة الموردين</a></li>
+          <li><a href="#">إرشادات الشركات</a></li>
+          <li><a href="#">حماية البيانات</a></li>
+          <li><a href="#">بيان الوصول</a></li>
+        </ul>
+      </div>
+      <div class="footer-col contact">
+        <h5>الاتصال والدعم</h5>
+        <ul>
+          <li>support@tender.gov.sa</li>
+          <li>+966 XX XXX XXXX</li>
+          <li>الأحد-الخميس، 8ص-5م</li>
+          <li><a href="#">نموذج الاتصال</a></li>
+          <li><a href="#">الدعم الفني</a></li>
+          <li><a href="#">الإبلاغ عن مشكلة</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 المملكة العربية السعودية - هيئة الحكومة الرقمية. جميع الحقوق محفوظة.</span>
+      <div class="footer-actions">
+        <button class="lang-toggle" (click)="toggleLang()">{{ lang === 'ar' ? 'EN' : 'AR' }}</button>
+        <a href="#">التحكم في الوصول</a>
+      </div>
+    </div>
+  </div>
+</footer>

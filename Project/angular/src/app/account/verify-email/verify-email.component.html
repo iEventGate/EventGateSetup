@@ -1,0 +1,68 @@
+<div class="verify-email-container">
+  <div class="verify-card">
+    
+    <!-- Loading State -->
+    <div *ngIf="isVerifying" class="state-content">
+      <div class="icon-container">
+        <div class="spinner"></div>
+      </div>
+      <h1>Verifying Your Email...</h1>
+      <p class="description">Please wait while we verify your email address.</p>
+    </div>
+
+    <!-- Success State -->
+    <div *ngIf="!isVerifying && isSuccess" class="state-content">
+      <div class="icon-container success">
+        <div class="icon-circle">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+      </div>
+      
+      <h1>Email Verified Successfully!</h1>
+      <p class="description">
+        Your email has been verified. You can now login to your account and start using EventGate.
+      </p>
+
+      <div class="success-box">
+        <p>Redirecting to login in <strong>{{ redirectCountdown }}</strong> seconds...</p>
+      </div>
+
+      <button class="btn btn-primary" (click)="redirectToLogin()">
+        Go to Login Now
+      </button>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="!isVerifying && !isSuccess" class="state-content">
+      <div class="icon-container error">
+        <div class="icon-circle">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </div>
+      </div>
+      
+      <h1>Verification Failed</h1>
+      <p class="description error-message">
+        {{ errorMessage }}
+      </p>
+
+      <div class="error-actions">
+        <button class="btn btn-secondary" routerLink="/account/register-company">
+          Register Again
+        </button>
+        <button class="btn btn-primary" routerLink="/account/login">
+          Go to Login
+        </button>
+      </div>
+
+      <div class="help-box">
+        <p>Need help?</p>
+        <a href="mailto:support@eventgate.sa">Contact Support</a>
+      </div>
+    </div>
+
+  </div>
+</div>

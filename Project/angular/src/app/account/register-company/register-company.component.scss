@@ -1,0 +1,404 @@
+.register-company-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem 1rem;
+}
+
+.register-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  width: 100%;
+  padding: 2rem;
+}
+
+.register-header {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  h1 {
+    color: #1F2937;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    color: #6B7280;
+    font-size: 14px;
+  }
+}
+
+// Step Indicator
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 80px;
+
+  .step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #E5E7EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #9CA3AF;
+    background: white;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s;
+  }
+
+  .step-label {
+    font-size: 12px;
+    color: #6B7280;
+    text-align: center;
+  }
+
+  &.active {
+    .step-number {
+      border-color: #2563EB;
+      background: #2563EB;
+      color: white;
+    }
+
+    .step-label {
+      color: #2563EB;
+      font-weight: 500;
+    }
+  }
+
+  &.completed {
+    .step-number {
+      border-color: #10B981;
+      background: #10B981;
+      color: white;
+
+      &::after {
+        content: '✓';
+      }
+    }
+
+    .step-label {
+      color: #10B981;
+    }
+  }
+}
+
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: #E5E7EB;
+  margin: 0 0.5rem;
+  margin-bottom: 2rem;
+  transition: all 0.3s;
+
+  &.completed {
+    background: #10B981;
+  }
+}
+
+// Form Sections
+.form-section {
+  animation: fadeIn 0.3s;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1F2937;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-field {
+  margin-bottom: 1.5rem;
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+
+    .required {
+      color: #EF4444;
+    }
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    &.is-invalid {
+      border-color: #EF4444;
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+      }
+    }
+
+    &::placeholder {
+      color: #9CA3AF;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .form-hint {
+    font-size: 12px;
+    color: #6B7280;
+    margin-top: 0.25rem;
+  }
+
+  .invalid-feedback {
+    display: block;
+    font-size: 12px;
+    color: #EF4444;
+    margin-top: 0.25rem;
+  }
+
+  .char-count {
+    font-size: 12px;
+    color: #9CA3AF;
+    text-align: right;
+    margin-top: 0.25rem;
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Password Strength
+.password-strength {
+  margin-top: 0.5rem;
+
+  .strength-bar {
+    height: 4px;
+    border-radius: 2px;
+    background: #E5E7EB;
+    margin-bottom: 0.25rem;
+    transition: all 0.3s;
+
+    &.weak {
+      width: 33%;
+      background: #EF4444;
+    }
+
+    &.medium {
+      width: 66%;
+      background: #F59E0B;
+    }
+
+    &.strong {
+      width: 100%;
+      background: #10B981;
+    }
+  }
+
+  .strength-text {
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+// Legal Section
+.legal-section {
+  background: #F9FAFB;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-top: 1.5rem;
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  input[type="checkbox"] {
+    width: auto;
+    margin-top: 0.25rem;
+    margin-right: 0.75rem;
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  label {
+    margin-bottom: 0;
+    font-size: 14px;
+    cursor: pointer;
+    line-height: 1.5;
+
+    a {
+      color: #2563EB;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Form Actions
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid #E5E7EB;
+
+  .btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-width: 120px;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .btn-primary {
+    background: #2563EB;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background: #1D4ED8;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+  }
+
+  .btn-secondary {
+    background: #F3F4F6;
+    color: #374151;
+
+    &:hover:not(:disabled) {
+      background: #E5E7EB;
+    }
+  }
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 14px;
+  color: #6B7280;
+
+  a {
+    color: #2563EB;
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Mobile Responsive
+@media (max-width: 768px) {
+  .register-card {
+    padding: 1.5rem;
+  }
+
+  .register-header h1 {
+    font-size: 24px;
+  }
+
+  .step-indicator {
+    padding: 0;
+  }
+
+  .step {
+    min-width: 60px;
+
+    .step-label {
+      font-size: 10px;
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      font-size: 14px;
+    }
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+
+    .btn {
+      width: 100%;
+    }
+  }
+}
+
+// Accessibility - Touch Targets
+@media (hover: none) {
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+}

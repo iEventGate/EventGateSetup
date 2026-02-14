@@ -1,0 +1,110 @@
+<div class="mock-emails-container">
+  <!-- Header -->
+  <div class="header">
+    <div class="title-section">
+      <h1>
+        <i class="fas fa-envelope"></i>
+        Mock Email Viewer
+      </h1>
+      <span class="badge">Development Tool</span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-refresh" (click)="refresh()" [disabled]="loading">
+        <i class="fas fa-sync" [class.spinning]="loading"></i>
+        Refresh
+      </button>
+      <button class="btn btn-clear" (click)="clearAllEmails()" [disabled]="emails.length === 0">
+        <i class="fas fa-trash"></i>
+        Clear All
+      </button>
+      <span class="email-count">{{ emailCount }} Emails</span>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <!-- Email List -->
+    <div class="email-list" [class.loading]="loading">
+      @if (loading) {
+        <div class="loading-spinner">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Loading emails...</p>
+        </div>
+      } @else if (emails.length === 0) {
+        <div class="empty-state">
+          <i class="fas fa-inbox"></i>
+          <h3>No Emails Yet</h3>
+          <p>Emails sent by the application will appear here</p>
+        </div>
+      } @else {
+        @for (email of emails; track email.id) {
+          <div 
+            class="email-item" 
+            [class.selected]="selectedEmail?.id === email.id"
+            (click)="selectEmail(email)">
+            <div class="email-header">
+              <span class="email-to">{{ email.to }}</span>
+              <span class="email-date">{{ formatDate(email.sentAt) }}</span>
+            </div>
+            <div class="email-subject">{{ email.subject }}</div>
+            <div class="email-preview">
+              {{ getEmailPreview(email.body, email.isBodyHtml) }}
+            </div>
+          </div>
+        }
+      }
+    </div>
+
+    <!-- Email Detail -->
+    <div class="email-detail" [class.show]="selectedEmail">
+      @if (selectedEmail) {
+        <div class="detail-header">
+          <h2>{{ selectedEmail.subject }}</h2>
+          <button class="btn-close" (click)="closeEmail()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        
+        <div class="detail-meta">
+          <div class="meta-row">
+            <span class="label">From:</span>
+            <span class="value">{{ selectedEmail.from }}</span>
+          </div>
+          <div class="meta-row">
+            <span class="label">To:</span>
+            <span class="value">{{ selectedEmail.to }}</span>
+          </div>
+          <div class="meta-row">
+            <span class="label">Sent:</span>
+            <span class="value">{{ formatDate(selectedEmail.sentAt) }}</span>
+          </div>
+          <div class="meta-row">
+            <span class="label">Type:</span>
+            <span class="value">
+              <span class="badge" [class.badge-html]="selectedEmail.isBodyHtml">
+                {{ selectedEmail.isBodyHtml ? 'HTML' : 'Plain Text' }}
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <div class="detail-body">
+          @if (selectedEmail.isBodyHtml) {
+            <iframe 
+              [srcdoc]="selectedEmail.body" 
+              sandbox="allow-same-origin"
+              class="email-iframe">
+            </iframe>
+          } @else {
+            <pre class="email-text">{{ selectedEmail.body }}</pre>
+          }
+        </div>
+      } @else {
+        <div class="no-selection">
+          <i class="fas fa-envelope-open"></i>
+          <p>Select an email to view its content</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>

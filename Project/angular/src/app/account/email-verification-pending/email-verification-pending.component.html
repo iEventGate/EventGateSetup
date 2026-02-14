@@ -1,0 +1,81 @@
+<div class="verification-container">
+  <div class="verification-card">
+    <!-- Success Icon -->
+    <div class="icon-container">
+      <div class="icon-circle">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <h1>{{ '::Message:CheckYourEmail' | abpLocalization }}</h1>
+      <p class="email-display">{{ email }}</p>
+      <p class="description">
+        We've sent a verification link to your email address. Please check your inbox and click the link to verify your account.
+      </p>
+
+      <!-- Timer Info -->
+      <div class="info-box">
+        <div class="info-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>{{ '::Message:VerificationLinkExpires' | abpLocalization }}</span>
+        </div>
+        <div class="timer">{{ timeRemaining }}</div>
+      </div>
+
+      <!-- Resend Section -->
+      <div class="resend-section">
+        <p class="resend-text">Didn't receive the email?</p>
+        
+        <button
+          class="btn btn-resend"
+          [disabled]="!canResend || isResending || resendAttempts >= maxResendAttempts"
+          (click)="resendVerificationEmail()">
+          <span *ngIf="!isResending">
+            {{ '::Button:ResendEmail' | abpLocalization }}
+            <span *ngIf="!canResend && resendAttempts < maxResendAttempts">
+              ({{ cooldownTimer }}s)
+            </span>
+          </span>
+          <span *ngIf="isResending">
+            <i class="fas fa-spinner fa-spin"></i> Sending...
+          </span>
+        </button>
+
+        <p class="attempts-info" *ngIf="resendAttempts > 0 && resendAttempts < maxResendAttempts">
+          {{ remainingAttempts }} resend attempt(s) remaining
+        </p>
+
+        <p class="max-attempts-warning" *ngIf="resendAttempts >= maxResendAttempts">
+          You've reached the maximum number of resend attempts. Please contact support if you need assistance.
+        </p>
+      </div>
+
+      <!-- Help Text -->
+      <div class="help-text">
+        <p><strong>Tips:</strong></p>
+        <ul>
+          <li>Check your spam or junk folder</li>
+          <li>Make sure you entered the correct email address</li>
+          <li>Add noreply&#64;eventgate.sa to your contacts</li>
+          <li>Wait a few minutes for the email to arrive</li>
+        </ul>
+      </div>
+
+      <!-- Back to Login -->
+      <div class="actions">
+        <a routerLink="/account/login" class="link-text">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          Back to Login
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

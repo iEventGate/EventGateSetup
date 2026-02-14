@@ -1,0 +1,452 @@
+/* Home Page Styles - Saudi Green Theme */
+
+:root {
+  --saudi-green: #198754;
+  --saudi-green-light: #e6f4ec;
+  --header-bg: #263238;
+  --footer-bg: #212121;
+  --accent: #f5f5f5;
+  --text-dark: #222;
+  --text-light: #fff;
+}
+
+body, html {
+  font-family: 'Tajawal', 'Cairo', Arial, sans-serif;
+  background: var(--accent);
+  color: var(--text-dark);
+}
+
+.gov-header {
+  background: var(--saudi-green);
+  color: var(--text-light);
+  position: fixed;
+  width: 100%;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.gov-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+}
+.branding {
+  display: flex;
+  align-items: center;
+}
+.branding .emblem {
+  width: 48px;
+  margin-left: 1rem;
+}
+.platform-names {
+  display: flex;
+  flex-direction: column;
+}
+.platform-ar {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.platform-en {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+.nav-menu a {
+  color: var(--text-light);
+  margin: 0 0.75rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+.lang-toggle {
+  background: var(--header-bg);
+  color: var(--saudi-green);
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  margin-right: 0.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.login-btn {
+  background: transparent;
+  color: var(--text-light);
+  border: 1px solid var(--text-light);
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  margin-right: 0.5rem;
+  cursor: pointer;
+}
+.register-btn {
+  background: var(--saudi-green-light);
+  color: var(--saudi-green);
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hero {
+  background: var(--accent);
+  padding: 7rem 0 3rem 0;
+  text-align: center;
+}
+.hero-content h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--saudi-green);
+}
+.hero-content h2 {
+  font-size: 1.5rem;
+  color: var(--header-bg);
+}
+.hero-content p {
+  margin: 1rem 0 2rem 0;
+  font-size: 1.1rem;
+}
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.company-btn, .vendor-btn {
+  background: var(--saudi-green);
+  color: var(--text-light);
+  border: none;
+  border-radius: 4px;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.hero-illustration img {
+  width: 320px;
+  margin: 2rem auto;
+}
+.trust-bar {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.trust-item {
+  background: var(--saudi-green-light);
+  color: var(--saudi-green);
+  border-radius: 8px;
+  padding: 1rem 2rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.overview {
+  background: #fff;
+  padding: 3rem 0;
+}
+.overview h3, .overview h4 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.benefit-card {
+  background: var(--saudi-green-light);
+  border-radius: 8px;
+  padding: 2rem 1rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.benefit-card .icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.user-guide {
+  background: var(--accent);
+  padding: 3rem 0;
+}
+.user-guide h3, .user-guide h4 {
+  text-align: center;
+}
+.user-types {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  justify-content: center;
+}
+.user-type {
+  background: #fff;
+  border-radius: 8px;
+  padding: 2rem 1rem;
+  width: 350px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  text-align: center;
+}
+.user-type .icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+.user-type ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+.user-type ul.capabilities {
+  margin-top: 1rem;
+  color: var(--saudi-green);
+}
+.badge {
+  display: inline-block;
+  background: var(--saudi-green);
+  color: var(--text-light);
+  border-radius: 4px;
+  padding: 0.25rem 0.75rem;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+.company-register-btn, .vendor-register-btn {
+  background: var(--saudi-green);
+  color: var(--text-light);
+  border: none;
+  border-radius: 4px;
+  padding: 0.75rem 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.how-it-works {
+  background: #fff;
+  padding: 3rem 0;
+}
+.how-it-works h3, .how-it-works h4 {
+  text-align: center;
+}
+.process-timeline {
+  display: flex;
+  gap: 4rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+.company-process, .vendor-process {
+  background: var(--saudi-green-light);
+  border-radius: 8px;
+  padding: 2rem 1rem;
+  width: 300px;
+  text-align: center;
+}
+.company-process ol, .vendor-process ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.company-process li, .vendor-process li {
+  margin: 1rem 0;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.trust-compliance {
+  background: var(--accent);
+  padding: 3rem 0;
+}
+.trust-compliance h3, .trust-compliance h4 {
+  text-align: center;
+}
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+  justify-items: center;
+}
+.badge-item {
+  background: #fff;
+  color: var(--saudi-green);
+  border-radius: 8px;
+  padding: 1rem 2rem;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.security-features {
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--header-bg);
+}
+.security-features li {
+  margin: 0.5rem 0;
+}
+
+.terms {
+  background: #fff;
+  padding: 3rem 0;
+}
+.terms h3, .terms h4 {
+  text-align: center;
+}
+.accordion {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+.accordion-item {
+  background: var(--saudi-green-light);
+  border-radius: 8px;
+  padding: 1.5rem 1rem;
+  width: 220px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.accordion-item h5 {
+  margin-bottom: 0.5rem;
+}
+.notice {
+  background: #fffbe6;
+  color: #bfa100;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 2rem auto 1rem auto;
+  text-align: center;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.checkbox {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.cta-banner {
+  background: var(--saudi-green-light);
+  padding: 3rem 0;
+  text-align: center;
+}
+.cta-banner h3 {
+  color: var(--saudi-green);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.cta-banner h4 {
+  color: var(--header-bg);
+  font-size: 1.1rem;
+}
+.cta-banner .cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.cta-banner .login-link {
+  color: var(--saudi-green);
+  text-decoration: underline;
+  margin-left: 1rem;
+  font-size: 1rem;
+}
+
+.footer {
+  background: var(--footer-bg);
+  color: var(--text-light);
+  padding: 3rem 0 1rem 0;
+}
+.footer .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+.footer-col {
+  text-align: right;
+}
+.footer-col h5 {
+  color: var(--saudi-green);
+  margin-bottom: 1rem;
+}
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-col ul li {
+  margin: 0.5rem 0;
+}
+.footer-col.platform-info {
+  text-align: right;
+}
+.footer-col .emblem {
+  width: 40px;
+  margin-bottom: 1rem;
+}
+.social-icons a {
+  margin: 0 0.5rem;
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  border-top: 1px solid #444;
+  padding-top: 1rem;
+}
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.footer-actions .lang-toggle {
+  background: var(--header-bg);
+  color: var(--saudi-green);
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .gov-header .container, .footer .container {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+  .benefits-grid, .badges-grid {
+    grid-template-columns: 1fr;
+  }
+  .user-types {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+  .process-timeline {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
